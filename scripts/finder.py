@@ -1,5 +1,4 @@
-""" Script to find pokemon based on name or id (national or regional)
-"""
+"""Script to find pokemon based on name or id (national or regional)"""
 
 # Imports
 import argparse
@@ -30,9 +29,7 @@ def find_pokemon(**kwargs):
     None
     """
     # Open database
-    df = pd.read_csv(
-        "./data/sinnoh/pokemons.csv"
-    )  # TODO: change this according to region
+    df = pd.read_csv("./data/sinnoh/pokemons.csv")  # TODO: change this according to region
     if kwargs["name"] is not None:
         criteria, criteria_type = kwargs["name"], "name"
     elif kwargs["id"] is not None:

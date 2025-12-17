@@ -1,4 +1,4 @@
-""" Script to create a database of routes with pokemons on it
+"""Script to create a database of routes with pokemons on it
 (id, name, probability of spawning, level)
 """
 
@@ -115,9 +115,7 @@ def scrap_page(url, region):
         if table.tr.th.text not in stopwords:  # Get rid of other types of table
             trs = table.find_all("tr")
             if len(trs) > 2:  # At least one pokemon to scrap
-                place_type = trs[
-                    0
-                ].th.text  # First row contains type of place to find pokemons
+                place_type = trs[0].th.text  # Type of place to find pokemons
                 for i in range(2, len(trs)):  # For each pokemon
                     tds = trs[i].find_all("td")
                     if len(tds) > 5:
