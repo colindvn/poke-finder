@@ -13,3 +13,6 @@ virtualenv
 
 # Pokemon files
 data/*/pokemons.csv
+
+# egg infos
+poke_finder.egg-info
