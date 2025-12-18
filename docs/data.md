@@ -10,9 +10,59 @@ In each webpage, there are tables containing informations about pokemons you can
 
 ## II. Data structure on poke finder
 
-First, every info on pokemon is scrapped from national pokedex, then these data are enriched with every place.
+### Design Rationale
 
-When scraping every place of the region, informations about pokemon are only kept for the place with the highest probability to drop this pokemon (example : Etourmi has 50% chance to appear on route-201 and 40% chance on route-202, thus route-201 is kept).
+Our version uses a three-table design to properly represent the relationship between pokemons and routes.
+The three-table design separates concerns:
+- **Regions**: Core information of a region
+- **Pokemons**: Core information of a pokemon
+- **SpawnConditions**: Indicates the conditions of a pokemon spawning on a specific route with specific probability.
 
-Once this filtering is done, data is organized by pokemon rather than by place.
+### Table 1: `regions`
 
+Core information of a region
+
+#### Fields
+
+| Field Name | Type | Constraints | Description |
+|------------|------|-------------|-------------|
+| `id` | Integer | PK, Auto-increment | Primary key |
+| `region_name` | String | NOT NULL, Unique | Original region name (Sinnoh, Johto...) |
+| `region_version` | Integer | NOT NULL | Region version (Johto: 1, Sinnoh: 4...) |
+
+### Table 2: `pokemons`
+
+Core information of a pokemon
+
+#### Fields
+
+| Field Name | Type | Constraints | Description |
+|------------|------|-------------|-------------|
+| `id` | Integer | PK, Auto-increment | Primary key |
+| `region_id` | Integer | FK → regions.id, NOT NULL, Unique | Foreign key to regions table |
+| `pokedex_regional_number` | Integer | NOT NULL | Pokedex Regional number |
+| `pokedex_national_number` | Integer | NOT NULL | Pokedex National number |
+| `pokemon_name` | String | NOT NULL | Pokemon name ("Pikachu"...) |
+| `pokemon_gender` | String | NOT NULL | Pokemon gender ("Male", "Female", "None") |
+| `is_shiny` | Boolean | NOT NULL, Default: False | Flag indicating if pokemon is shiny |
+| `pokemon_url` | Text | NOT NULL | Link to the reference page |
+
+### Table 3: `spawn_conditions`
+
+Indicates the conditions of a pokemon spawning on a specific route with specific probability.
+
+#### Fields
+
+| Field Name | Type | Constraints | Description |
+|------------|------|-------------|-------------|
+| `id` | Integer | PK, Auto-increment | Primary key |
+| `region_id` | Integer | FK → regions.id, NOT NULL, Unique | Foreign key to regions table |
+| `pokemon_id` | Integer |FK → pokemons.id, NOT NULL, Unique| Foreign key to pokemons table |
+| `location_name` | String | NOT NULL | Location name ("Route 201" ...) |
+| `location_type` | String | NOT NULL | Type of location ("Hautes herbes", "Troupeaux", ...) |
+| `period_of_day` | String | NOT NULL | Day period ("day", "night", ...) |
+| `location_url` | Text | NOT NULL | Link to the reference page |
+| `spawn_probability` | Integer | NOT NULL | Probability of pokemon spawning |
+| `spawn_level` | String | NOT NULL | Level of pokemon spawning |
+| `is_special_condition` | Boolean | NOT NULL, Default: False | Flag indicating if pokemon requires special conditions to spawn |
+| `additional_notes` | String | | Notes on special conditions if necessary |
