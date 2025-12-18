@@ -4,6 +4,9 @@
 # MyPy
 .mypy_cache
 
+# Pycache
+__pycache__
+
 # CSV of regions
 data/*/routes/*.csv
 
