@@ -86,17 +86,18 @@ After cloning the project, you may need to install some packages. To do so, foll
 # Create virtual environment (feel free to use whatever you want)
 virtualenv venv
 source venv/bin/activate
-# Install packages
-pip install pandas beautifulsoup4 requests
+# Install packages (from root project directory)
+pip install -e .
 ```
 
 Then, to install the database :
 
 ```sh
-# Move to the data folder (from project's root)
-cd data
-# Launch creation
-python3 create_database.py
+# Create the database
+createdb pokemons
+
+# Run the SQL script to create tables
+psql -d pokemons -f scripts/create_tables.sql
 ```
 
 

@@ -64,7 +64,7 @@ class Pokemon(Base):
 
     # Pokemon information
     pokedex_regional_number = Column(Integer, nullable=False)
-    pokemex_national_number = Column(Integer, nullable=False)
+    pokedex_national_number = Column(Integer, nullable=False)
     pokemon_name = Column(String(50), nullable=False)
     pokemon_gender = Column(String(10), nullable=False)
     is_shiny = Column(Boolean, nullable=False, default=False, server_default="false")
